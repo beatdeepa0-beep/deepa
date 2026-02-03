@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Handwriting Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: cursive;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Particles, stars, trails, ribbons, love energy */
+.star, .particle, .trail, .ribbon, .letterParticle, .loveParticle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.star {
+  background: white;
+  animation-name: twinkleDrift;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes twinkleDrift {
+  0% { opacity:0; transform: translate(0,0) scale(0);}
+  50% { opacity:1; transform: translate(var(--dx,0), var(--dy,-30px)) scale(var(--scale,1)); }
+  100% { opacity:0; transform: translate(var(--dx,0), var(--dy,-60px)) scale(0); }
+}
+
+@keyframes floatParticle {
+  0% { opacity:0; transform: translate(0,0) scale(0);}
+  50% { opacity:0.7; transform: translate(var(--px,0), var(--py,-30px)) scale(var(--pscale,1)); }
+  100% { opacity:0; transform: translate(var(--px,0), var(--py,-60px)) scale(0);}
+}
+
+@keyframes floatTrail {
+  0% { opacity:1; transform: translate(0,0) scale(1);}
+  100% { opacity:0; transform: translate(0,-40px) scale(0);}
+}
+
+@keyframes floatRibbon {
+  0% { transform: translate(0,0) rotate(0deg); opacity:1;}
+  50% { transform: translate(0,-40px) rotate(180deg); opacity:0.7;}
+  100% { transform: translate(0,-80px) rotate(360deg); opacity:0;}
+}
+
+@keyframes letterGlow {
+  0% { opacity:0; transform: translate(0,0) scale(0); }
+  50% { opacity:0.7; transform: translate(var(--lx,0), var(--ly,0)) scale(var(--ls,1)); }
+  100% { opacity:0; transform: translate(var(--lx,0), var(--ly,0)) scale(0); }
+}
+
+@keyframes loveFlow {
+  0% { opacity:1; transform: translate(0,0) scale(1);}
+  100% { opacity:0; transform: translate(var(--lx,0), var(--ly,0)) scale(0);}
+}
+
+.wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index:1;
+}
+
+/* Slides */
+.slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  z-index:2;
+}
+.slide.hidden { display: none; }
+
+/* Letter container */
+.letter {
+  width: 600px;
+  max-width: 90%;
+  min-height: 400px;
+  background: #fffdf7;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 40px 15px rgba(255,77,109,0.5), 0 8px 20px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index:2;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateY(0);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 30px 10px rgba(255,77,109,0.5), 0 8px 20px rgba(0,0,0,0.2); }
+  50% { box-shadow: 0 0 50px 20px rgba(255,77,109,0.7), 0 8px 20px rgba(0,0,0,0.2); }
+}
+
+.handwritten {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  color: #d6336c;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.buttons { text-align:center; margin-top:15px; }
+button { font-size:20px; padding:10px 25px; border:none; border-radius:30px; cursor:pointer; margin:5px; }
+#next { background:#ff4d6d; color:white; }
+#no { background:#ddd; }
+
+/* Gift box */
+.gift {
+  width: 220px;
+  height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.box {
+  width: 180px;
+  height: 180px;
+  background: #ff4d6d;
+  position: absolute;
+  bottom: 0;
+  border-radius: 20px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.lid {
+  width: 160px;
+  height: 80px;
+  background: #ff758f;
+  position: absolute;
+  top: -40px;
+  border-radius: 50% 50% 20% 20%;
+  transform-origin: bottom center;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.gift.open .lid {
+  transform: translateY(-60px) rotateX(-25deg);
+}
+
+/* Floating hearts */
+.heart { position:absolute; font-size:24px; animation: floatUp 2s ease-out forwards;}
+@keyframes floatUp {
+  0% {opacity:0; transform:translateY(20px) scale(0);}
+  50% {opacity:1; transform:translateY(-60px) scale(1.2);}
+  100% {opacity:0; transform:translateY(-120px) scale(1);}
+}
+
+/* Heart trail */
+.trail { border-radius:50%; }
+
+/* Final message */
+.final { font-size:36px; color:white; text-align:center; padding: 20px; line-height:1.4; z-index:2; }
+
+/* Fireworks */
+.firework {
+  position:absolute;
+  width:4px; height:4px;
+  border-radius:50%;
+  pointer-events:none;
+  animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+  0% {transform:scale(0); opacity:1;}
+  80% {transform:scale(1.5); opacity:1;}
+  100% {transform:scale(0); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Stars & background particles
+for(let i=0;i<120;i++){
+  const star = document.createElement('div');
+  star.className='star';
+  const size = Math.random()*2+1;
+  star.style.width=size+'px';
+  star.style.height=size+'px';
+  star.style.left=Math.random()*window.innerWidth+'px';
+  star.style.top=Math.random()*window.innerHeight+'px';
+  star.style.setProperty('--scale', Math.random()*1+0.5);
+  star.style.setProperty('--dx', (Math.random()*40-20)+'px');
+  star.style.setProperty('--dy', -(Math.random()*60+20)+'px');
+  star.style.animationDuration=(2+Math.random()*3)+'s';
+  document.body.appendChild(star);
+}
+for(let i=0;i<80;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  const size = Math.random()*3+1;
+  p.style.width=size+'px';
+  p.style.height=size+'px';
+  p.style.background='rgba(255,255,255,0.5)';
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  p.style.setProperty('--pscale', Math.random()*1+0.3);
+  p.style.setProperty('--px', (Math.random()*50-25)+'px');
+  p.style.setProperty('--py', -(Math.random()*50+20)+'px');
+  p.style.animationName='floatParticle';
+  p.style.animationDuration=(3+Math.random()*2)+'s';
+  p.style.animationIterationCount='infinite';
+  p.style.animationTimingFunction='ease-in-out';
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="wrapper">
+<div class="slide" id="slide1">
+  <div class="letter show" id="letter1">
+    <p class="handwritten">
+      💌 My Dearest,  
+      <br><br>
+      From the moment I met you, my heart knew it had found its home.  
+      Every smile, every glance, every laugh we share lights up my world.
+    </p>
+    <div class="buttons">
+      <button id="next" onclick="nextPage(2)">Next ➡️</button>
+      <button id="no" onclick="moveNo()">No 🙈</button>
+    </div>
+  </div>
+</div>
+<div class="slide hidden" id="slide2">
+  <div class="letter show" id="letter2">
+    <p class="handwritten">
+      💌 You make ordinary days feel extraordinary,  
+      and even the smallest moments with you are unforgettable.  
+      <br><br>
+      I want to spend every day making you smile as you make me.
+    </p>
+    <div class="buttons">
+      <button id="next" onclick="nextPage(3)">Next ➡️</button>
+      <button id="no" onclick="moveNo()">No 🙈</button>
+    </div>
+  </div>
+</div>
+<div class="slide hidden" id="slide3">
+  <div class="letter show" id="letter3">
+    <p class="handwritten">
+      💌 On this Valentine’s Day, I have something magical for you…  
+      <br><br>
+      Will you let me fill your life with endless surprises and love? 💖
+    </p>
+    <div class="buttons">
+      <button id="next" onclick="showGiftWithLove()">Yes 💖</button>
+      <button id="no" onclick="moveNo()">No 🙈</button>
+    </div>
+  </div>
+</div>
+<div class="slide hidden" id="slide4">
+  <div class="gift" id="gift">
+    <div class="lid"></div>
+    <div class="box"></div>
+  </div>
+</div>
+<div class="slide hidden" id="slide5">
+  <div class="final">
+    ✨ Every moment with you is my treasure…  
+    <br><br>
+    Let’s create a lifetime of magical memories together 💖
+  </div>
+</div>
+</div>
+
+<script>
+function nextPage(pageNum){
+  document.getElementById('slide'+(pageNum-1)).classList.add('hidden');
+  const letter = document.getElementById('letter'+pageNum);
+  document.getElementById('slide'+pageNum).classList.remove('hidden');
+
+  // Letter magic particles
+  if(letter){
+    const letterParticles = setInterval(()=>{
+      const p=document.createElement('div');
+      p.className='letterParticle';
+      const size = Math.random()*4+2;
+      p.style.width=size+'px';
+      p.style.height=size+'px';
+      p.style.background='rgba(255,200,230,0.8)';
+      const rect = letter.getBoundingClientRect();
+      p.style.left = rect.left + Math.random()*rect.width +'px';
+      p.style.top = rect.top + Math.random()*rect.height +'px';
+      p.style.setProperty('--lx', (Math.random()*20-10)+'px');
+      p.style.setProperty('--ly', -(Math.random()*20+10)+'px');
+      p.style.setProperty('--ls', Math.random()*1+0.5);
+      p.style.animation = 'letterGlow 1.5s ease-out forwards';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),1500);
+    },150);
+    setTimeout(()=>clearInterval(letterParticles),3000);
+  }
+}
+
+function showGiftWithLove(){
+  document.getElementById('slide3').classList.add('hidden');
+  const slide4=document.getElementById('slide4');
+  slide4.classList.remove('hidden');
+  const gift=document.getElementById('gift');
+  
+  // Sparkling love trail
+  const rectLetter=document.getElementById('letter3').getBoundingClientRect();
+  const rectGift=gift.getBoundingClientRect();
+  const loveInterval=setInterval(()=>{
+    const l=document.createElement('div');
+    l.className='loveParticle';
+    l.style.width='6px';
+    l.style.height='6px';
+    l.style.background='rgba(255,255,255,0.8)';
+    l.style.left=rectLetter.left + rectLetter.width/2 + (Math.random()*30-15)+'px';
+    l.style.top=rectLetter.top + rectLetter.height/2 +'px';
+    l.style.setProperty('--lx', (rectGift.left + rectGift.width/2 - rectLetter.left)+'px');
+    l.style.setProperty('--ly', (rectGift.top - rectLetter.top)+'px');
+    l.style.animation='loveFlow 1s ease-out forwards';
+    document.body.appendChild(l);
+    setTimeout(()=>l.remove(),1000);
+  },80);
+
+  setTimeout(()=>{
+    clearInterval(loveInterval);
+    gift.classList.add('open');
+
+    // Floating hearts & ribbons
+    const interval=setInterval(()=>{
+      const h=document.createElement('div');
+      h.className='heart';
+      h.innerHTML='💖';
+      h.style.left=(Math.random()*150+25)+'px';
+      h.style.animationDuration=(1.5+Math.random()*1)+'s';
+      gift.appendChild(h);
+
+      for(let i=0;i<3;i++){
+        const t=document.createElement('div');
+        t.className='trail';
+        t.style.width='6px';
+        t.style.height='6px';
+        t.style.background='rgba(255,200,220,0.7)';
+        t.style.left=parseInt(h.style.left.replace('px',''))+(Math.random()*10-5)+'px';
+        t.style.top='150px';
+        t.style.animation='floatTrail 1s ease-out forwards';
+        gift.appendChild(t);
+        setTimeout(()=>t.remove(),1000);
+      }
+
+      const r=document.createElement('div');
+      r.className='ribbon';
+      r.style.width='4px';
+      r.style.height='40px';
+      r.style.background='rgba(255,255,255,0.5)';
+      r.style.left=(Math.random()*150+25)+'px';
+      r.style.top='150px';
+      r.style.borderRadius='2px';
+      r.style.animation='floatRibbon 1.5s linear forwards';
+      gift.appendChild(r);
+      setTimeout(()=>r.remove(),1500);
+
+      setTimeout(()=>h.remove(),2500);
+    },250);
+
+    setTimeout(()=>{
+      slide4.classList.add('hidden');
+      document.getElementById('slide5').classList.remove('hidden');
+      launchFireworks();
+      clearInterval(interval);
+    },4000);
+
+  },2500); // love energy flows 2.5s before gift opens
+}
+
+function moveNo(){
+  const no=document.getElementById("no");
+  no.style.position="relative";
+  no.style.left=Math.random()*140-70+"px";
+  no.style.top=Math.random()*90-45+"px";
+}
+
+function launchFireworks(){
+  for(let i=0;i<50;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight*0.5+"px";
+    f.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    f.style.animationDuration=0.8+Math.random()*0.7+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1500);
+  }
+}
+</script>
+
+</body>
+</html>
